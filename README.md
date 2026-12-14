@@ -1,6 +1,6 @@
 # Hi, I'm Ugur
 
-I'm a dad of four in Cambridge. By day, I work on AI at the UK Government Office for Science. Before that, I helped medical researchers at the University of Cambridge get the data they needed, safely.
+I'm a dad of four in Cambridge. By day, I work on AI at the UK Gov Science Office. Before that, I helped medical researchers at the University of Cambridge get the data they needed, safely.
 
 Most of that work can't be shared. This page is the part that can.
 
