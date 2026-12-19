@@ -8,6 +8,7 @@ Most of that work can't be shared. This page is the part that can.
 
 Each of these asks a simple question: does the result hold up when you look closely?
 
+- [weigh-the-lung](https://github.com/dsugurtuna/weigh-the-lung): scan the same person a year apart and the lungs can look 10% smaller. Did the lungs change, or the breath? I checked 26,962 pairs of public CT scans taken on the same scanner model. Lung volume moved by more than 10% in a quarter of them. Lung mass did that in 4%.
 - [rider-airway-audit](https://github.com/dsugurtuna/rider-airway-audit): scan the same person twice on the same day. Does an AI model trace the same airways in their lungs? I tested 26 people from a public CT collection. Thicker slices hid about a quarter of the airway tree, and breathing moved a good part of the rest. I wrote down my rules and locked them before I ran it. You can [cite it](https://doi.org/10.5281/zenodo.25367789).
 - [cellgemma-chemistry-bench](https://github.com/dsugurtuna/cellgemma-chemistry-bench): I ran Google DeepMind's CellGemma model 900 times. It predicts how cells respond to drugs. Its answers changed when I wrote the same molecule a different way, or swapped the order of two drugs. I [shared what I found on its Hugging Face page](https://huggingface.co/google/cellgemma-e4b/discussions/9).
 - [mcptox-wire-eval](https://github.com/dsugurtuna/mcptox-wire-eval): some attacks hide orders inside the description of a tool an AI can use. I reran a published set of them through real tool connections. The usual text test can be far off.
