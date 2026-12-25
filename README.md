@@ -10,8 +10,9 @@ On GitHub I work on three things: machine learning for medical imaging, health d
 
 A scan goes in, a number comes out. Does the number hold up when you look closely?
 
-- [weigh-the-lung](https://github.com/dsugurtuna/weigh-the-lung): scan the same person a year apart and the lungs can look 10% smaller. Is it the lungs, or the breath? In 26,962 pairs of public CT scans from the same scanner model, lung volume moved by more than 10% in a quarter of them. Lung mass did that in 4%. I also tried to teach CT-FM, a public foundation model, to ignore the breath. My first check said it worked. A harder check on 60 new people said it didn't.
-- [rider-airway-audit](https://github.com/dsugurtuna/rider-airway-audit): scan the same person twice on the same day. Does an AI model trace the same airways? In 26 people, thicker slices hid about a quarter of the airway tree, and breathing moved a good part of the rest. I locked my rules first. Read the [summary](https://github.com/dsugurtuna/rider-airway-audit/blob/main/docs/TECHNICAL_SUMMARY.md) or [cite it](https://doi.org/10.5281/zenodo.25367789).
+- [weigh-the-lung](https://github.com/dsugurtuna/weigh-the-lung): scan the same person a year apart and the lungs can look 10% smaller. Is it the lungs, or the breath? In 26,962 pairs of public CT scans from the same GE, Siemens or Philips scanner model, lung volume moved by more than 10% in a quarter of them. Lung mass did that in 4%. On Toshiba scanners the mass needed a fix first. I also tried to teach CT-FM, a public foundation model, to ignore the breath. My first check said it worked. A harder check on 60 new people said it didn't.
+- [one-patient control](https://github.com/dsugurtuna/weigh-the-lung/tree/main/one_patient_control): how many patients does a model need? I trained the same small model on 256 people, on one person, and on a CT scan of a plastic chest. Then it had to find the same person in a later scan. It got 87%, 86% and 84%. So that exam says little about how many patients a model needs.
+- [rider-airway-audit](https://github.com/dsugurtuna/rider-airway-audit): scan the same person twice on the same day. Does an AI model trace the same airways? In 26 people, 2.5 mm slices hid about a quarter of the airway tree and 5 mm slices about three quarters. Breathing moved a good part of the rest. I locked my rules first. Read the [summary](https://github.com/dsugurtuna/rider-airway-audit/blob/main/docs/TECHNICAL_SUMMARY.md) or [cite it](https://doi.org/10.5281/zenodo.25367789).
 - [quiet-lung](https://github.com/dsugurtuna/quiet-lung): in some people the healthy looking part of the lung is patchy. They did worse, in six groups with Covid or cancer. The effect is small. Every check that failed is there too. Read it on [one page](https://huggingface.co/spaces/dsugurtuna/quiet-lung), or open the [paper](https://github.com/dsugurtuna/quiet-lung/blob/main/paper/paper.pdf) and the [tables](https://huggingface.co/datasets/dsugurtuna/quiet-lung).
 - [delta-read](https://github.com/dsugurtuna/delta-read): two AI models measure the airways on the same scan. Which one is closer to the truth? This picks the few pieces a person has to draw to find out. I trained four 3D networks to test it. With 15% of the pieces drawn, the error was less than half of what random picking gives. It's a small study on nine scans.
 
@@ -25,7 +26,7 @@ Built from scratch on made-up data. No real patient records and no employer code
 
 ## Tools for keeping AI in check
 
-They all run on made-up data, so anyone can try them.
+They all run on made-up or public data, so anyone can try them.
 
 - [agent-guardrails](https://github.com/dsugurtuna/agent-guardrails): checks what an AI agent is about to do, before it sends a message or changes data. It can block it, turn it into a draft, ask a person, or stop everything. Its log shows if anyone tampers with it.
 - [evidence-synthesis-eval](https://github.com/dsugurtuna/evidence-synthesis-eval): did an AI summary of research stick to its sources? What did it miss? People mark the answers blind.
@@ -34,7 +35,7 @@ They all run on made-up data, so anyone can try them.
 
 ## Other things I've tested
 
-- [cellgemma-chemistry-bench](https://github.com/dsugurtuna/cellgemma-chemistry-bench): Google DeepMind's CellGemma predicts how cells respond to drugs. I ran it 900 times. Its answers changed when I wrote the same molecule a different way, or swapped the order of two drugs. [Here is what I found](https://huggingface.co/google/cellgemma-e4b/discussions/9).
+- [cellgemma-chemistry-bench](https://github.com/dsugurtuna/cellgemma-chemistry-bench): Google DeepMind's CellGemma predicts how cells respond to drugs. I ran it more than 900 times. Its answers changed when I wrote the same molecule a different way, or swapped the order of two drugs. [Here is what I found](https://huggingface.co/google/cellgemma-e4b/discussions/9).
 - [mcptox-wire-eval](https://github.com/dsugurtuna/mcptox-wire-eval): some attacks hide orders inside the description of a tool an AI can use. I reran a published set through real tool connections. The usual text test can be far off.
 - [trackbounds](https://github.com/dsugurtuna/trackbounds): software that tracks cells makes one best guess about which cell is which. This gives the lowest and highest answer that physics allows, and warns you when a result hangs on that guess. It won't replace a tracker.
 
